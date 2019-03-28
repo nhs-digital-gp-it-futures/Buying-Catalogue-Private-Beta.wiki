@@ -7,6 +7,10 @@ This project can most easily be started by running `docker-compose up --build` f
 This project has a dependency on three external systems. The first is referred to as the `CRM`, the second is a dependency on a `SharePoint` instance, and the third is on `Auth0`. Fortunately, it is possible to decouple the system from the CRM and SharePoint by setting some environment variables in a `.env` file or in a `docker-compose.override.yml` file.
 
 Running without the CRM as the backend datastore will mean that a more typical database backend can be used with the back-end server. Setting the environment variables `USE_CRM` and `LOG_CRM` to false will mean the system defaults to using `SQL Server` instead.
+```
+USE_CRM=false
+LOG_CRM=false
+```
 
 Running without SharePoint means that a 'FakePoint' provider will be used in the front-end server. This is essentially a mockup of SharePoint API's that the back-end server makes available to the front-end server. `NOTE: Files are not persistent when using the FakePoint Provider`. Additional providers could be written that allow more persistent detached storage.
 
